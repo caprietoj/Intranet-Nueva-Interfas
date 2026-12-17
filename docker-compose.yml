@@ -1,0 +1,66 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: intranet-tvs
+    restart: unless-stopped
+    ports:
+      - "8091:80"
+    env_file:
+      - .env
+    environment:
+      RUN_MIGRATIONS: "true"
+      RUN_SEEDERS: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.intranet-tvs.entrypoints=websecure
+      - traefik.http.routers.intranet-tvs.rule=Host(`intranet-tvs.srv1268795.hstgr.cloud`)
+      - traefik.http.routers.intranet-tvs.tls.certresolver=letsencrypt
+      - traefik.http.services.intranet-tvs.loadbalancer.server.port=80
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin-tvs
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_ABSOLUTE_URI: https://phpmyadmin-tvs.srv1268795.hstgr.cloud/
+      UPLOAD_LIMIT: 512M
+      MEMORY_LIMIT: 512M
+    depends_on:
+      db:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.phpmyadmin-tvs.entrypoints=websecure
+      - traefik.http.routers.phpmyadmin-tvs.rule=Host(`phpmyadmin-tvs.srv1268795.hstgr.cloud`)
+      - traefik.http.routers.phpmyadmin-tvs.tls.certresolver=letsencrypt
+      - traefik.http.services.phpmyadmin-tvs.loadbalancer.server.port=80
+
+  db:
+    image: mysql:8.0
+    container_name: base-datos-tvs
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: tvs
+      MYSQL_USER: tvs
+      MYSQL_PASSWORD: tvs_secret
+      MYSQL_ROOT_PASSWORD: root_secret
+    ports:
+      - "3307:3306"
+    volumes:
+      - tvs-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot_secret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  tvs-db-data:
