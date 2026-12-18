@@ -19,7 +19,7 @@
                         <div class="col-md-3">
                             <div class="card card-type-selector mb-4" id="purchaseCard">
                                 <div class="ribbon-wrapper ribbon-lg">
-                                    <div class="ribbon" style="background-color: #007bff; color: white;">
+                                    <div class="ribbon">
                                         Compras
                                     </div>
                                 </div>
@@ -52,7 +52,7 @@
                         <div class="col-md-3">
                             <div class="card card-type-selector" id="servicesCard">
                                 <div class="ribbon-wrapper ribbon-lg">
-                                    <div class="ribbon" style="background-color: #28a745; color: white;">
+                                    <div class="ribbon">
                                         Servicios
                                     </div>
                                 </div>
@@ -86,7 +86,7 @@
                         <div class="col-md-3">
                             <div class="card card-type-selector" id="materialsCard">
                                 <div class="ribbon-wrapper ribbon-lg">
-                                    <div class="ribbon" style="background-color: #17a2b8; color: white;">
+                                    <div class="ribbon">
                                         Materiales
                                     </div>
                                 </div>
@@ -127,7 +127,7 @@
                         <div class="col-md-3">
                             <div class="card card-type-selector" id="copiesCard">
                                 <div class="ribbon-wrapper ribbon-lg">
-                                    <div class="ribbon" style="background-color: #ffc107; color: #212529;">
+                                    <div class="ribbon">
                                         Fotocopias
                                     </div>
                                 </div>
@@ -264,14 +264,18 @@
     }
     
     .ribbon-wrapper .ribbon {
-        box-shadow: 0 0 3px rgba(0,0,0,.3);
-        font-size: 0.8rem;
+        background-color: #364a72 !important;
+        color: #ffffff !important;
+        box-shadow: none !important;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
         line-height: 100%;
-        padding: 0.375rem 0;
+        padding: 0.45rem 0;
         position: relative;
         right: -2px;
         text-align: center;
-        text-shadow: 0 -1px 0 rgba(0,0,0,.4);
+        text-shadow: none !important;
         text-transform: uppercase;
         top: 10px;
         transform: rotate(45deg);
