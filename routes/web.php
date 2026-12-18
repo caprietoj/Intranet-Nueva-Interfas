@@ -466,6 +466,7 @@ Route::middleware('auth')->group(function () {
     Route::post('events/{event}/confirm', [EventController::class, 'confirm'])->name('events.confirm');
     Route::get('events/{event}/confirm/{token}', [EventController::class, 'confirm'])->name('events.confirm.token');
     Route::post('/events/{event}/confirm-service', [App\Http\Controllers\EventController::class, 'confirmService'])->name('events.confirm-service');
+    Route::post('events/{event}/sync-google-calendar', [EventController::class, 'syncGoogleCalendar'])->name('events.sync-google-calendar');
     
     // Rutas para las novedades de eventos
     Route::group(['prefix' => 'events/{event}/novelties', 'as' => 'event.novelties.'], function () {
@@ -1130,6 +1131,7 @@ Route::middleware(['auth'])->group(function () {
 // Rutas de autenticación con Google
 Route::get('auth/google', [App\Http\Controllers\Auth\GoogleAuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('auth/google/callback', [App\Http\Controllers\Auth\GoogleAuthController::class, 'handleGoogleCallback']);
+Route::middleware('auth')->get('auth/google/calendar', [App\Http\Controllers\Auth\GoogleAuthController::class, 'redirectToCalendar'])->name('auth.google.calendar');
 
 require __DIR__.'/auth.php';
 

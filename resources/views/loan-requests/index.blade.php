@@ -506,7 +506,7 @@ $(document).ready(function() {
             url: '//cdn.datatables.net/plug-ins/1.10.24/i18n/Spanish.json'
         },
         order: [[5, 'desc']], // Order by date column descending
-        pageLength: 10,
+        pageLength: 5,
         responsive: true,
         stateSave: true,
         columnDefs: [

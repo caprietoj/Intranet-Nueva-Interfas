@@ -540,19 +540,21 @@
     }
 
     .welcome-title {
-        color: var(--light);
+        color: #ffffff !important;
     }
 
     .welcome-title h1 {
         font-size: 2.5rem;
         font-weight: 700;
         margin-bottom: 0.5rem;
+        color: #ffffff !important;
     }
 
     .welcome-subtitle {
         font-size: 1.2rem;
         opacity: 0.9;
         margin: 0;
+        color: #ffffff !important;
     }
 
     .info-box {

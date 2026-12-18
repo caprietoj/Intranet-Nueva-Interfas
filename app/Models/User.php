@@ -24,6 +24,9 @@ class User extends Authenticatable
         'email',
         'password',
         'google_id',
+        'google_access_token',
+        'google_refresh_token',
+        'google_token_expires_at',
         'cargo',
         'department',
         'avatar',
@@ -39,6 +42,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'google_access_token',
+        'google_refresh_token',
     ];
 
     /**
@@ -50,6 +55,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'google_token_expires_at' => 'datetime',
             'password' => 'hashed',
             'active' => 'boolean',
             'first_login' => 'boolean',
@@ -79,6 +85,14 @@ class User extends Authenticatable
     {
         // Prevent impersonating the same user or superadmin
         return $this->id !== auth()->id() && !$this->hasRole('SuperAdmin');
+    }
+
+    /**
+     * Indica si el usuario conectó su calendario de Google.
+     */
+    public function hasGoogleCalendarConnected(): bool
+    {
+        return ! empty($this->google_refresh_token) || ! empty($this->google_access_token);
     }
 
     /**

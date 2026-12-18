@@ -41,34 +41,34 @@ h1, h2, h3, h4, h5, h6 { color: #2b3a55; font-weight: 600; }
 .wrapper { background-color: var(--tvs-bg); }
 
 /* --------------------------------------------------------------------------
-   Sidebar (clara y sobria; el azul institucional solo como acento)
+   Sidebar y menu con colores institucionales (#364a72 / #4b608b)
    -------------------------------------------------------------------------- */
 .main-sidebar {
-    background: #ffffff !important;
+    background: #364a72 !important;
     box-shadow: none !important;
-    border-right: 1px solid var(--tvs-border);
+    border-right: 1px solid #4b608b;
 }
 
 .brand-link {
-    background: var(--tvs-primary) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, .08) !important;
-    color: #fff !important;
+    background: #364a72 !important;
+    border-bottom: 1px solid #4b608b !important;
+    color: #ffffff !important;
     font-weight: 600;
     padding: .8rem 1rem !important;
     min-height: 56px;
 }
 .brand-link .brand-image { box-shadow: none !important; max-height: 34px; width: auto; }
-.brand-link:hover { color: #fff !important; }
+.brand-link:hover { color: #ffffff !important; }
 
 .sidebar { padding-bottom: 1rem; }
-.user-panel { border-bottom: 1px solid var(--tvs-border-soft); padding: .9rem 1rem; }
-.user-panel a { color: #4a566b !important; }
+.user-panel { border-bottom: 1px solid #4b608b; padding: .9rem 1rem; }
+.user-panel a { color: #ffffff !important; }
 
 .nav-sidebar { margin-top: .5rem; padding: 0 .5rem; }
 
 .nav-sidebar .nav-link,
 .nav-sidebar .nav-item > .nav-link {
-    color: var(--tvs-sidebar-text) !important;
+    color: rgba(255, 255, 255, .82) !important;
     background: transparent !important;
     border-radius: 4px;
     margin: 2px 4px;
@@ -82,63 +82,63 @@ h1, h2, h3, h4, h5, h6 { color: #2b3a55; font-weight: 600; }
 }
 .nav-sidebar .nav-link:hover,
 .nav-sidebar .nav-item > .nav-link:hover {
-    color: var(--tvs-primary) !important;
-    background: var(--tvs-sidebar-hover) !important;
+    color: #ffffff !important;
+    background: #4b608b !important;
     padding-left: .75rem !important;
 }
 .nav-sidebar .nav-link.active,
 .nav-sidebar .nav-item > .nav-link.active {
-    color: var(--tvs-primary) !important;
-    background: var(--tvs-sidebar-active) !important;
-    box-shadow: inset 3px 0 0 var(--tvs-primary) !important;
+    color: #ffffff !important;
+    background: #4b608b !important;
+    box-shadow: inset 3px 0 0 #ffffff !important;
     font-weight: 600;
 }
 .nav-sidebar .nav-link.active::after { display: none !important; }
 
 .nav-sidebar .nav-link i,
 .nav-sidebar .nav-link .nav-icon {
-    color: #8a96a8 !important;
+    color: rgba(255, 255, 255, .75) !important;
     width: 1.3rem;
     font-size: .85rem;
-    opacity: .9;
+    opacity: .95;
 }
 .nav-sidebar .nav-link.active i,
-.nav-sidebar .nav-link:hover i { color: var(--tvs-primary) !important; opacity: 1; }
+.nav-sidebar .nav-link:hover i { color: #ffffff !important; opacity: 1; }
 
 .nav-sidebar .nav-link .right,
-.nav-sidebar .nav-link .nav-arrow { opacity: .5; font-size: .7rem; }
+.nav-sidebar .nav-link .nav-arrow { opacity: .65; font-size: .7rem; color: rgba(255, 255, 255, .75) !important; }
 
 .nav-treeview {
     margin-left: .55rem !important;
     padding-left: .45rem !important;
-    border-left: 1px solid var(--tvs-border);
+    border-left: 1px solid #4b608b;
     margin-top: 2px;
     margin-bottom: 4px;
 }
 .nav-treeview .nav-link,
 .nav-treeview > .nav-item > .nav-link {
-    color: var(--tvs-sidebar-muted) !important;
+    color: rgba(255, 255, 255, .75) !important;
     font-size: .83rem;
     padding: .42rem .7rem !important;
     margin: 1px 2px;
 }
-.nav-treeview .nav-link:hover { color: var(--tvs-primary) !important; background: var(--tvs-sidebar-hover) !important; }
+.nav-treeview .nav-link:hover { color: #ffffff !important; background: #4b608b !important; }
 .nav-treeview .nav-link.active {
-    color: var(--tvs-primary) !important;
-    background: #eef2f8 !important;
+    color: #ffffff !important;
+    background: #4b608b !important;
     box-shadow: none !important;
     font-weight: 600;
 }
 
 .nav-header {
-    color: #8a96a8 !important;
+    color: rgba(255, 255, 255, .55) !important;
     font-size: .68rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
     padding: .85rem .85rem .3rem !important;
 }
-.nav-divider { border-color: var(--tvs-border); }
+.nav-divider { border-color: #4b608b; }
 
 /* --------------------------------------------------------------------------
    Navbar superior
@@ -489,4 +489,297 @@ hr { border-color: var(--tvs-border); }
     .content-header { padding: 14px 14px 4px !important; }
     .content { padding: 10px 14px 20px !important; }
     .card-body { padding: 1rem !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Iconografía minimalista (editar, ver, eliminar y acciones relacionadas)
+   Reemplaza los iconos sólidos de FontAwesome por trazos de línea finos
+   que heredan el color y tamaño del contexto.
+   -------------------------------------------------------------------------- */
+:is(
+    .fa-edit, .fa-pencil, .fa-pencil-alt, .fa-pen, .fa-pen-to-square,
+    .fa-user-edit, .fa-eye, .fa-eye-slash, .fa-trash, .fa-trash-alt,
+    .fa-trash-can, .fa-times, .fa-times-circle, .fa-ban, .fa-search
+)::before {
+    content: "" !important;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    background-color: currentColor;
+    font-family: inherit !important;
+    line-height: 1;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+:is(.fa-edit, .fa-pencil, .fa-pencil-alt, .fa-pen, .fa-pen-to-square, .fa-user-edit)::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6'/%3E%3Cpath d='M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6'/%3E%3Cpath d='M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z'/%3E%3C/svg%3E");
+}
+
+.fa-eye::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+.fa-eye-slash::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E");
+}
+
+:is(.fa-trash, .fa-trash-alt, .fa-trash-can)::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2'/%3E%3Cpath d='M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6'/%3E%3Cpath d='M10 11v6'/%3E%3Cpath d='M14 11v6'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2'/%3E%3Cpath d='M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6'/%3E%3Cpath d='M10 11v6'/%3E%3Cpath d='M14 11v6'/%3E%3C/svg%3E");
+}
+
+.fa-times::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12'/%3E%3Cpath d='M18 6L6 18'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12'/%3E%3Cpath d='M18 6L6 18'/%3E%3C/svg%3E");
+}
+
+.fa-times-circle::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9 9l6 6'/%3E%3Cpath d='M15 9l-6 6'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9 9l6 6'/%3E%3Cpath d='M15 9l-6 6'/%3E%3C/svg%3E");
+}
+
+.fa-ban::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M5.6 5.6l12.8 12.8'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M5.6 5.6l12.8 12.8'/%3E%3C/svg%3E");
+}
+
+.fa-search::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.35-4.35'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.35-4.35'/%3E%3C/svg%3E");
+}
+
+/* Iconos de acción en blanco y negro (monocromáticos) */
+:is(
+    .fa-edit, .fa-pencil, .fa-pencil-alt, .fa-pen, .fa-pen-to-square,
+    .fa-user-edit, .fa-eye, .fa-eye-slash, .fa-trash, .fa-trash-alt,
+    .fa-trash-can, .fa-times, .fa-times-circle, .fa-ban, .fa-search
+) {
+    color: #2f3b52 !important;
+}
+
+/* Botones de acción con estos iconos: estilo neutro, sin colores */
+.btn:has(
+    .fa-edit, .fa-pencil, .fa-pencil-alt, .fa-pen, .fa-user-edit,
+    .fa-eye, .fa-eye-slash, .fa-trash, .fa-trash-alt, .fa-trash-can
+) {
+    background-color: #ffffff !important;
+    border: 1px solid #d7dde7 !important;
+    color: #2f3b52 !important;
+    box-shadow: none !important;
+}
+.btn:has(
+    .fa-edit, .fa-pencil, .fa-pencil-alt, .fa-pen, .fa-user-edit,
+    .fa-eye, .fa-eye-slash, .fa-trash, .fa-trash-alt, .fa-trash-can
+):hover {
+    background-color: #f1f4f9 !important;
+    border-color: #c3cdda !important;
+    color: #2f3b52 !important;
+}
+
+/* Iconos de archivos, exportaciones y documentos en blanco y negro */
+.content-wrapper :is(
+    .fa-file-pdf, .fa-file-excel, .fa-file-word, .fa-file-powerpoint,
+    .fa-file-image, .fa-file-archive, .fa-file-alt, .fa-file-csv,
+    .fa-file-code, .fa-file-invoice, .fa-file-signature, .fa-file,
+    .fa-folder, .fa-folder-open, .fa-download, .fa-upload,
+    .fa-cloud-upload-alt, .fa-print
+) {
+    color: #2f3b52 !important;
+}
+
+/* Cualquier icono con color semántico o color inline pasa a monocromático */
+.content-wrapper :is(i, span)[class*="fa-"]:is(
+    .text-danger, .text-success, .text-warning, .text-info,
+    .text-primary, .text-secondary, .text-muted
+),
+.content-wrapper i[style*="color"] {
+    color: #2f3b52 !important;
+}
+
+/* Botones con iconos de archivos/exportación: estilo neutro blanco y negro */
+.btn:has(
+    .fa-file-pdf, .fa-file-excel, .fa-file-word, .fa-file-powerpoint,
+    .fa-file-image, .fa-file-archive, .fa-file-alt, .fa-file-csv,
+    .fa-file-code, .fa-file-invoice, .fa-download, .fa-upload,
+    .fa-cloud-upload-alt, .fa-print
+) {
+    background-color: #ffffff !important;
+    border: 1px solid #d7dde7 !important;
+    color: #2f3b52 !important;
+    box-shadow: none !important;
+}
+.btn:has(
+    .fa-file-pdf, .fa-file-excel, .fa-file-word, .fa-file-powerpoint,
+    .fa-file-image, .fa-file-archive, .fa-file-alt, .fa-file-csv,
+    .fa-file-code, .fa-file-invoice, .fa-download, .fa-upload,
+    .fa-cloud-upload-alt, .fa-print
+):hover {
+    background-color: #f1f4f9 !important;
+    border-color: #c3cdda !important;
+    color: #2f3b52 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Iconografía y botones monocromáticos en todo el contenido
+   -------------------------------------------------------------------------- */
+.content-wrapper i[class*="fa-"],
+.content-wrapper span[class*="fa-"],
+.modal i[class*="fa-"],
+.modal span[class*="fa-"] {
+    color: #2f3b52 !important;
+}
+
+.btn:not(.btn-link),
+.btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger,
+.btn-secondary, .btn-default, .btn-institutional, .btn-new, .btn-view,
+.authorization-info-btn {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid #d7dde7 !important;
+    color: #2f3b52 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.btn:not(.btn-link):hover,
+.btn:not(.btn-link):focus,
+.btn:not(.btn-link):active,
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active,
+.btn-success:hover, .btn-success:focus, .btn-success:active,
+.btn-info:hover, .btn-info:focus, .btn-info:active,
+.btn-warning:hover, .btn-warning:focus, .btn-warning:active,
+.btn-danger:hover, .btn-danger:focus, .btn-danger:active,
+.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active,
+.btn-default:hover, .btn-default:focus, .btn-default:active,
+.btn-institutional:hover, .btn-institutional:focus, .btn-institutional:active,
+.btn-new:hover, .btn-new:focus, .btn-new:active,
+.btn-view:hover, .btn-view:focus, .btn-view:active,
+.authorization-info-btn:hover, .authorization-info-btn:focus, .authorization-info-btn:active {
+    background-color: #f1f4f9 !important;
+    background-image: none !important;
+    border-color: #c3cdda !important;
+    color: #2f3b52 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* Pestanas: hover legible sobre fondos claros */
+.content-wrapper .nav-tabs .nav-link {
+    color: #4a566b !important;
+    border-top: 2px solid transparent !important;
+}
+.content-wrapper .nav-tabs .nav-link:hover,
+.content-wrapper .nav-tabs .nav-link:focus {
+    color: #364e76 !important;
+    background-color: #f1f4f9 !important;
+    border-top-color: #364e76 !important;
+}
+.content-wrapper .nav-tabs .nav-link.active {
+    color: #364e76 !important;
+    background-color: #ffffff !important;
+    border-top-color: #364e76 !important;
+}
+.content-wrapper .nav-tabs .nav-link:hover i,
+.content-wrapper .nav-tabs .nav-link:focus i,
+.content-wrapper .nav-tabs .nav-link.active i {
+    color: #364e76 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Paginacion minimalista (Laravel y DataTables), sin estilos de Bootstrap
+   -------------------------------------------------------------------------- */
+.pagination {
+    margin-bottom: 0;
+    gap: 4px;
+}
+.pagination .page-item .page-link {
+    background-color: #ffffff !important;
+    border: 1px solid #e3e7ee !important;
+    color: #4a566b !important;
+    border-radius: 4px !important;
+    padding: .35rem .65rem !important;
+    font-size: .82rem !important;
+    font-weight: 500;
+    box-shadow: none !important;
+}
+.pagination .page-item:first-child .page-link,
+.pagination .page-item:last-child .page-link {
+    border-radius: 4px !important;
+}
+.pagination .page-item .page-link:hover,
+.pagination .page-item .page-link:focus {
+    background-color: #f1f4f9 !important;
+    border-color: #c9d2df !important;
+    color: #2f3b52 !important;
+    box-shadow: none !important;
+}
+.pagination .page-item.active .page-link {
+    background-color: #2f3b52 !important;
+    border-color: #2f3b52 !important;
+    color: #ffffff !important;
+}
+.pagination .page-item.disabled .page-link {
+    background-color: #fafbfc !important;
+    border-color: #edf0f5 !important;
+    color: #b0b8c4 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate {
+    padding-top: .5rem;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid #e3e7ee !important;
+    color: #4a566b !important;
+    border-radius: 4px !important;
+    padding: .35rem .65rem !important;
+    margin: 0 2px !important;
+    font-size: .82rem !important;
+    box-shadow: none !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover,
+.dataTables_wrapper .dataTables_paginate .paginate_button:focus {
+    background: #f1f4f9 !important;
+    border-color: #c9d2df !important;
+    color: #2f3b52 !important;
+    box-shadow: none !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: #2f3b52 !important;
+    border-color: #2f3b52 !important;
+    color: #ffffff !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover {
+    background: #fafbfc !important;
+    border-color: #edf0f5 !important;
+    color: #b0b8c4 !important;
+}
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_processing {
+    color: #6c7a90 !important;
+    font-size: .82rem !important;
+}
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    border: 1px solid #d7dde7 !important;
+    border-radius: 4px !important;
+    color: #2f3b52 !important;
+    box-shadow: none !important;
+}
+.dt-buttons .btn {
+    border-radius: 4px !important;
 }

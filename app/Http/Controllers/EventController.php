@@ -61,7 +61,9 @@ class EventController extends Controller
             'csrf_token' => csrf_token(),
             'user_id' => auth()->id()
         ]);
-        return view('events.create');
+        $calendarCentralConnected = app(\App\Services\GoogleCalendarService::class)->hasCentralCalendar();
+
+        return view('events.create', compact('calendarCentralConnected'));
     }
 
     public function store(Request $request)
@@ -279,11 +281,47 @@ class EventController extends Controller
                 DB::commit();
                 \Log::info('Transacción completada exitosamente');
 
+                // Sincronizar con Google Calendar del creador e invitar a los servicios requeridos
+                $calendarResult = ['success' => false, 'error' => null];
+                try {
+                    $calendarResult = app(\App\Services\GoogleCalendarService::class)
+                        ->createInstitutionalEventForUser(auth()->user(), $event);
+                } catch (\Throwable $e) {
+                    \Log::error('Error sincronizando evento con Google Calendar', [
+                        'event_id' => $event->id,
+                        'error' => $e->getMessage(),
+                    ]);
+                    $calendarResult = ['success' => false, 'error' => $e->getMessage()];
+                }
+
+                $swalText = 'El evento ' . $event->event_name . ' (' . $event->consecutive . ') ha sido creado correctamente.';
+                if (! ($calendarResult['success'] ?? false)) {
+                    // Sin tokens de Google Calendar: enviar invitaciones .ics por correo
+                    $invitesSent = false;
+                    try {
+                        $invitesSent = app(\App\Services\GoogleCalendarService::class)
+                            ->sendInstitutionalInvitationsByEmail($event, auth()->user());
+                    } catch (\Throwable $e) {
+                        \Log::error('Error enviando invitaciones de calendario por correo', [
+                            'event_id' => $event->id,
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
+
+                    if ($invitesSent) {
+                        $swalText .= ' Se enviaron invitaciones de calendario por correo al creador y a los servicios requeridos.';
+                    } else {
+                        $swalText .= ' Google Calendar: ' . ($calendarResult['error'] ?? 'No se pudo sincronizar el evento.');
+                    }
+                } else {
+                    $swalText .= ' Agregado al calendario de Google con invitación a los servicios requeridos.';
+                }
+
                 return redirect()->route('events.index')
                     ->with('swal', [
                         'icon' => 'success',
                         'title' => '¡Evento Creado!',
-                        'text' => 'El evento ' . $event->event_name . ' (' . $event->consecutive . ') ha sido creado correctamente.'
+                        'text' => $swalText
                     ]);
 
             } catch (\Exception $e) {
@@ -387,6 +425,43 @@ class EventController extends Controller
                 'title' => '¡Eliminado!',
                 'text' => 'El evento ha sido eliminado exitosamente.',
             ]);
+    }
+
+    public function syncGoogleCalendar(Event $event)
+    {
+        $user = auth()->user();
+
+        if (! $user->hasGoogleCalendarConnected()) {
+            return redirect()->route('auth.google.calendar', ['event' => $event->id]);
+        }
+
+        $result = app(\App\Services\GoogleCalendarService::class)
+            ->createInstitutionalEventForUser($user, $event);
+
+        if ($result['success'] ?? false) {
+            return redirect()->route('events.show', $event)->with('swal', [
+                'icon' => 'success',
+                'title' => 'Sincronizado',
+                'text' => 'El evento fue agregado a Google Calendar y se enviaron las invitaciones a los servicios requeridos.',
+            ]);
+        }
+
+        $invitesSent = app(\App\Services\GoogleCalendarService::class)
+            ->sendInstitutionalInvitationsByEmail($event, $user);
+
+        if ($invitesSent) {
+            return redirect()->route('events.show', $event)->with('swal', [
+                'icon' => 'success',
+                'title' => 'Invitaciones enviadas',
+                'text' => 'Se enviaron invitaciones de calendario por correo al creador y a los servicios requeridos.',
+            ]);
+        }
+
+        return redirect()->route('events.show', $event)->with('swal', [
+            'icon' => 'warning',
+            'title' => 'No se pudo sincronizar',
+            'text' => 'Google Calendar: ' . ($result['error'] ?? 'Error desconocido.'),
+        ]);
     }
 
     public function calendar()

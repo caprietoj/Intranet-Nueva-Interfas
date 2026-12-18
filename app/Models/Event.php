@@ -35,6 +35,8 @@ class Event extends Model
         'return_time' => 'datetime',
         'service_dates' => 'array', // Para múltiples fechas
         'locations' => 'array',     // Para múltiples lugares
+        'google_event_ids' => 'array',
+        'google_calendar_synced_at' => 'datetime',
         'maintenance_setup_date' => 'datetime',
         'general_services_setup_date' => 'datetime',
         'systems_setup_date' => 'datetime',

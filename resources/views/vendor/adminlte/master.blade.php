@@ -74,7 +74,7 @@
     @yield('adminlte_css')
 
     {{-- Tema sobrio Intranet TVS --}}
-    <link rel="stylesheet" href="{{ asset('css/sober-admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/sober-admin.css') }}?v={{ @filemtime(public_path('css/sober-admin.css')) ?: time() }}">
 
     {{-- Favicon --}}
     @if(config('adminlte.use_ico_only'))

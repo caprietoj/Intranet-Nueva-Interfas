@@ -9,6 +9,12 @@
             <a href="{{ route('events.index') }}" class="btn btn-outline-secondary">
                 <i class="fas fa-arrow-left"></i> Volver
             </a>
+            <form action="{{ route('events.sync-google-calendar', $event) }}" method="POST" style="display: inline;">
+                @csrf
+                <button type="submit" class="btn btn-info">
+                    <i class="fas fa-calendar-plus"></i> Sincronizar Google Calendar
+                </button>
+            </form>
             @if(auth()->user()->hasAnyRole(['admin', 'Admin', 'edicion-eliminacion-evento']))
                 <a href="{{ route('events.edit', $event) }}" class="btn btn-warning">
                     <i class="fas fa-edit"></i> Editar

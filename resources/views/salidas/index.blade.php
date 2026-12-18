@@ -338,6 +338,26 @@
         .progress-bar {
             transition: width 0.6s ease;
         }
+
+        /* Progreso de servicios: tipografia mas grande y color institucional */
+        #salidas-table .progress {
+            height: 22px !important;
+            border-radius: 6px !important;
+            background-color: #eef1f5 !important;
+        }
+        #salidas-table .progress-bar {
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.01em;
+            color: #ffffff !important;
+        }
+        #salidas-table .progress-bar.bg-warning {
+            background-color: #364E76 !important;
+        }
+        #salidas-table td small.text-muted {
+            font-size: 0.85rem !important;
+            color: #5c6a80 !important;
+        }
         
         .dt-buttons {
             margin-bottom: 15px;
@@ -450,7 +470,7 @@
                 order: [[0, 'desc']],
                 dom: 'Bfrtip',
                 buttons: buttonsConfig,
-                pageLength: 25,
+                pageLength: 5,
                 responsive: true,
                 columnDefs: [
                     { responsivePriority: 1, targets: 0 },

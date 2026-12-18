@@ -7,6 +7,27 @@
 @stop
 
 @section('content')
+@if(session('success'))
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="fas fa-check-circle mr-2"></i>{{ session('success') }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+@endif
+
+@if(empty($calendarCentralConnected) && (auth()->user()->hasAnyRole(['admin', 'Admin']) || auth()->user()->email === 'jefesistemas@tvs.edu.co'))
+    <div class="alert alert-info d-flex align-items-center justify-content-between flex-wrap">
+        <div class="mb-2 mb-md-0">
+            <i class="fas fa-calendar-alt mr-2"></i>
+            Opcional: conecta una sola vez la cuenta institucional de Google Calendar para sincronizar por API. Si no se conecta, las invitaciones se envían automáticamente por correo al creador y a los servicios requeridos.
+        </div>
+        <a href="{{ route('auth.google.calendar') }}" class="btn btn-primary btn-sm">
+            <i class="fab fa-google mr-1"></i> Conectar cuenta institucional
+        </a>
+    </div>
+@endif
+
 <div class="card">
     <div class="card-body">
         <form action="{{ route('events.store') }}" method="POST" id="eventForm">

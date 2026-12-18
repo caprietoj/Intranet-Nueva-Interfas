@@ -215,6 +215,17 @@
             font-weight: 600;
         }
 
+        /* Consecutivo de la salida más grande y visible */
+        span.badge.badge-primary.badge-consecutivo {
+            font-size: 2.25rem !important;
+            padding: 0.55rem 1.15rem !important;
+            border-radius: 0.5rem !important;
+            line-height: 1;
+            letter-spacing: 0.03em;
+            background-color: #364E76 !important;
+            color: #ffffff !important;
+        }
+
         /* Estilos para los enlaces de navegación en la barra lateral */
         .nav-link {
             color: #495057;
@@ -247,7 +258,7 @@
                 <div class="card shadow-sm">
                     <div class="card-body text-center">
                         <div class="h1 mb-3">
-                            <span class="badge badge-primary">{{ $consecutivo }}</span>
+                            <span class="badge badge-primary badge-consecutivo">{{ $consecutivo }}</span>
                         </div>
                         <p class="text-muted mb-0">Fecha de Solicitud</p>
                         <p class="h4">{{ Carbon\Carbon::now()->format('d/m/Y') }}</p>
