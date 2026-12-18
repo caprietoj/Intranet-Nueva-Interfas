@@ -68,8 +68,8 @@ class SpaceController extends Controller
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $imageName = time() . '.' . $image->getClientOriginalExtension();
-            $path = $image->storeAs('public/spaces', $imageName);
-            $validated['image_path'] = str_replace('public/', 'storage/', $path);
+            $path = $image->storeAs('spaces', $imageName, 'public');
+            $validated['image_path'] = 'storage/' . $path;
         }
         
         // Crear el espacio y guardar sus datos básicos
@@ -157,6 +157,7 @@ class SpaceController extends Controller
 
         // Transformar los datos para incluir la información de categorías
         $spaceData = $space->toArray();
+        $spaceData['image_url'] = $space->image_url;
         
         // Asegurar que la información de recursos electrónicos esté disponible
         if (!isset($spaceData['electronic_resources'])) {
@@ -258,14 +259,15 @@ class SpaceController extends Controller
         // Procesar la imagen si se ha subido una nueva
         if ($request->hasFile('image')) {
             // Eliminar imagen anterior si existe
-            if ($space->image_path && Storage::exists(str_replace('storage/', 'public/', $space->image_path))) {
-                Storage::delete(str_replace('storage/', 'public/', $space->image_path));
+            $oldRelative = $space->imageRelativePath();
+            if ($oldRelative && Storage::disk('public')->exists($oldRelative)) {
+                Storage::disk('public')->delete($oldRelative);
             }
             
             $image = $request->file('image');
             $imageName = time() . '.' . $image->getClientOriginalExtension();
-            $path = $image->storeAs('public/spaces', $imageName);
-            $validated['image_path'] = str_replace('public/', 'storage/', $path);
+            $path = $image->storeAs('spaces', $imageName, 'public');
+            $validated['image_path'] = 'storage/' . $path;
         }
         
         $space->update($validated);
@@ -395,8 +397,9 @@ class SpaceController extends Controller
         }
         
         // Eliminar la imagen del espacio si existe
-        if ($space->image_path && Storage::exists(str_replace('storage/', 'public/', $space->image_path))) {
-            Storage::delete(str_replace('storage/', 'public/', $space->image_path));
+        $relativeImage = $space->imageRelativePath();
+        if ($relativeImage && Storage::disk('public')->exists($relativeImage)) {
+            Storage::disk('public')->delete($relativeImage);
         }
         
         // Eliminar los bloqueos asociados al espacio

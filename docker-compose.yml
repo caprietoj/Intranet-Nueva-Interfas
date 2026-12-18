@@ -12,6 +12,8 @@ services:
     environment:
       RUN_MIGRATIONS: "true"
       RUN_SEEDERS: "false"
+    volumes:
+      - ./storage/app/public:/var/www/html/storage/app/public
     depends_on:
       db:
         condition: service_healthy

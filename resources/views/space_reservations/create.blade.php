@@ -1215,13 +1215,15 @@
                         resourcesList = '<p class="text-muted">No especificados</p>';
                     }
                     
-                    // Construir contenido HTML with image if exists
+                    // Construir contenido HTML con la imagen si existe
                     let imageHtml = '';
-                    if (space.image_path) {
+                    const spaceImageUrl = space.image_url || (space.image_path ? `{{ asset('') }}${space.image_path}` : '');
+                    if (spaceImageUrl) {
                         imageHtml = `
                             <div class="text-center mb-3">
-                                <img src="{{ asset('') }}${space.image_path}" alt="${space.name}" 
-                                     class="img-fluid img-thumbnail" style="max-height: 200px;">
+                                <img src="${spaceImageUrl}" alt="${space.name}" 
+                                     class="img-fluid img-thumbnail" style="max-height: 200px;"
+                                     onerror="this.parentElement.style.display='none';">
                             </div>
                         `;
                     }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
@@ -18,6 +19,35 @@ class Space extends Model
         'is_library',
         'electronic_resources',
     ];
+
+    /**
+     * Ruta relativa dentro del disco public para Storage.
+     */
+    public function imageRelativePath(): ?string
+    {
+        if (empty($this->image_path)) {
+            return null;
+        }
+
+        $path = preg_replace('#^storage/#', '', $this->image_path);
+        $path = preg_replace('#^public/#', '', $path);
+
+        return ltrim($path, '/');
+    }
+
+    /**
+     * URL pública de la imagen (null si el archivo no existe).
+     */
+    public function getImageUrlAttribute(): ?string
+    {
+        $relative = $this->imageRelativePath();
+
+        if (! $relative || ! Storage::disk('public')->exists($relative)) {
+            return null;
+        }
+
+        return asset('storage/' . $relative);
+    }
 
     /**
      * Obtiene las reservas asociadas a este espacio

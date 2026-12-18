@@ -783,3 +783,8 @@ hr { border-color: var(--tvs-border); }
 .dt-buttons .btn {
     border-radius: 4px !important;
 }
+
+/* Iconos blancos en los accesos rápidos del inicio (fondo azul) */
+.content-wrapper .quick-access-item .icon-wrapper i {
+    color: #ffffff !important;
+}
